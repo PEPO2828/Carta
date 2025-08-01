@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Diaria - Mensaje Alentador</title>
+  <style>
+    /* Fondo con degradado */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #89f7fe, #66a6ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Brillitos animados */
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes sparkle {
+      0% {
+        transform: translateY(0) scale(0);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateY(-50px) scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Carta */
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .card p {
+      font-size: 1.3em;
+      color: #444;
+      min-height: 80px;
+    }
+
+    .date {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #777;
+    }
+
+    /* Pie de página con tu nombre */
+    .footer {
+      margin-top: 15px;
+      font-size: 0.8em;
+      color: #888;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- Brillitos generados -->
+  <div id="brillitos"></div>
+
+  <div class="card">
+    <h1>💌 Tu carta diaria</h1>
+    <p id="mensaje"></p>
+    <div class="date" id="fecha"></div>
+    <div class="footer">✨ Con cariño, <strong>Pepo</strong> ✨</div>
+  </div>
+
+  <script>
+    // Generar brillitos
+    const container = document.getElementById("brillitos");
+    for (let i = 0; i < 30; i++) {
+      const star = document.createElement("div");
+      star.classList.add("sparkle");
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDuration = (3 + Math.random() * 3) + "s";
+      container.appendChild(star);
+    }
+
+    // Frases por día (MM-DD)
+const mensajesPorFecha = {
+  "07-31": "💌 'Y es que yo no quiero ser tu dueño, solo quiero estar contigo aunque me cueste el corazón.'",
+  "08-01": "🎵 'Sé que me dejaste mil señales, pero aún así me quedé.'",
+  "08-02": "✨ 'Y aunque duela lo que siento, prefiero tenerte aunque sea un momento.'",
+  "08-03": "🌹 'Porque contigo todo sabe distinto, hasta el café.'",
+  "08-04": "❤️ 'Quiero que mi vida entera sea contigo, aunque me dé miedo.'",
+  "08-05": "🎸 'Yo no sé si esto es amor, pero contigo todo parece mejor.'",
+  "08-06": "💫 'Cada canción que escribo tiene un pedacito de ti.'",
+  "08-07": "🌙 'Me acostumbré a soñar contigo despierto.'",
+  "08-08": "🕊️ 'Que aunque no te tenga cerca, siempre estás en mi cabeza.'",
+  "08-09": "💞 'Si me das un beso, prometo quedarme hasta el final.'"
+};
+    // Fecha actual (MM-DD)
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    const clave = `${mes}-${dia}`;
+
+    // Mostrar mensaje y fecha
+    const mensaje = mensajesPorFecha[clave] || "💌 No hay mensaje para hoy.";
+    document.getElementById("mensaje").textContent = mensaje;
+
+    document.getElementById("fecha").textContent = hoy.toLocaleDateString("es-ES", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+  </script>
+</body>
+</html>
